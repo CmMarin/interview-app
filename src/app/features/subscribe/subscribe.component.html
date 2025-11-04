@@ -1,4 +1,58 @@
 <section class="feature-shell">
-  <h2>Subscribe-based implementation</h2>
-  <p>Component content will be added in the next step.</p>
+  <header class="feature-header">
+    <h2>Subscribe-based implementation</h2>
+    <p class="feature-subtitle">
+      Uses manual subscriptions to populate component state while keeping change detection OnPush.
+    </p>
+  </header>
+
+  <div *ngIf="loading(); else content" class="state state--loading">Loading data…</div>
+
+  <ng-template #content>
+    <div *ngIf="error(); else data" class="state state--error">{{ error() }}</div>
+  </ng-template>
+
+  <ng-template #data>
+    <section class="summary">
+      <p class="summary__item">
+        <span class="summary__label">Total things:</span>
+        <span class="summary__value">{{ totalThings() }}</span>
+      </p>
+      <p class="summary__item">
+        <span class="summary__label">Areas loaded:</span>
+        <span class="summary__value">{{ areas().length }}</span>
+      </p>
+    </section>
+
+    <div class="table-wrapper" *ngIf="things().length; else empty">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>SKU</th>
+            <th>Status</th>
+            <th>Area</th>
+            <th>Active Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let thing of things(); trackBy: trackByThingId">
+            <td>{{ thing.id }}</td>
+            <td>{{ thing.sku }}</td>
+            <td>
+              <span class="status" [class.status--open]="thing.status === 'open'" [class.status--closed]="thing.status === 'closed'">
+                {{ thing.status | titlecase }}
+              </span>
+            </td>
+            <td>{{ areaName(thing.areaId) }}</td>
+            <td>{{ thing.countActive }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </ng-template>
+
+  <ng-template #empty>
+    <p class="state state--empty">No things available.</p>
+  </ng-template>
 </section>
