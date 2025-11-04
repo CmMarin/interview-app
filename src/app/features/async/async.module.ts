@@ -3,8 +3,7 @@ import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
 
 import { AsyncComponent } from './async.component';
-import { ThingsSummaryComponent } from '../../shared/components/things-summary/things-summary.component';
-import { ThingsTableComponent } from '../../shared/components/things-table/things-table.component';
+import { ZonesBoardComponent } from '../../shared/components/zones-board/zones-board.component';
 
 const routes: Routes = [
   {
@@ -15,11 +14,6 @@ const routes: Routes = [
 
 @NgModule({
   declarations: [AsyncComponent],
-  imports: [
-    CommonModule,
-    RouterModule.forChild(routes),
-    ThingsSummaryComponent,
-    ThingsTableComponent,
-  ],
+  imports: [CommonModule, RouterModule.forChild(routes), ZonesBoardComponent],
 })
 export class AsyncModule {}

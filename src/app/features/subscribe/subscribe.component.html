@@ -1,23 +1,15 @@
-<section class="feature-shell">
-  <header class="feature-header">
-    <h2>Subscribe-based implementation</h2>
-    <p class="feature-subtitle">
-      Uses manual subscriptions to populate component state while keeping change detection OnPush.
-    </p>
-  </header>
-
-  <div *ngIf="loading(); else content" class="state state--loading">Loading data…</div>
+<section class="board-shell" aria-live="polite">
+  <div *ngIf="loading(); else content" class="board-state board-state--loading">Loading data…</div>
 
   <ng-template #content>
-    <div *ngIf="error(); else data" class="state state--error">{{ error() }}</div>
+    <div *ngIf="error(); else layout" class="board-state board-state--error">{{ error() }}</div>
   </ng-template>
 
-  <ng-template #data>
-    <app-things-summary
-      [totalThings]="totalThings()"
-      [areaCount]="areas().length"
-    ></app-things-summary>
-
-    <app-things-table [things]="things()" [areas]="areas()"></app-things-table>
+  <ng-template #layout>
+    <app-zones-board
+      [areas]="areas()"
+      [things]="things()"
+      emptyMessage="No areas available yet."
+    ></app-zones-board>
   </ng-template>
 </section>

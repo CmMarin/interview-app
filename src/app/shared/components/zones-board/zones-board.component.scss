@@ -1,0 +1,130 @@
+:host {
+  display: block;
+  --tiles-per-row: 10;
+  --tile-gap: 0.75rem;
+}
+
+.zone {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.zone + .zone {
+  margin-top: 2rem;
+}
+
+.zone__title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #f8fafc;
+}
+
+.zone__rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--tile-gap);
+}
+
+.zone-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  align-items: flex-start;
+  row-gap: var(--tile-gap);
+}
+
+.zone-card {
+  position: relative;
+  min-width: 112px;
+  min-height: 72px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 0.85rem 1.1rem 0.8rem 1.55rem;
+  border-radius: 0.75rem;
+  background: #2B4E87;
+  margin-right: var(--tile-gap);
+  color: #f8fafc;
+  text-align: center;
+}
+
+.zone-card:last-child {
+  margin-right: 0;
+}
+
+.zone-card::before {
+  content: '';
+  position: absolute;
+  height: 4rem ;
+  left: 0rem;
+  top: 1.15rem;
+  bottom: 0.5rem;
+  width: 0.35rem;
+  border-radius: 0 999px 999px 0;
+  background: #F4E700;
+}
+
+.zone-card--closed::before {
+  background: #FF9800;
+}
+
+.zone-card--active::before {
+  background: #F64D25;
+}
+
+.zone-card--child::before {
+  display: none;
+}
+
+.zone-card__sku {
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.zone-card__default {
+  position: absolute;
+  top: 0.55rem;
+  right: 0.75rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #cbd5f5;
+}
+
+.zone-connector {
+  width: var(--tile-gap);
+  height: 4.75rem;
+//   border-radius: 0.2rem;
+  background: #203D74;
+  align-self: center;
+  margin-left: calc(var(--tile-gap) * -1);
+}
+
+.zone__empty,
+.board-empty {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #94a3b8;
+}
+
+.board-empty {
+  text-align: center;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 1px solid #2c3857;
+  background: #121a2d;
+}
+
+@media (width <= 600px) {
+  .zone-card {
+    min-width: 92px;
+  }
+}

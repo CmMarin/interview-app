@@ -1,26 +1,13 @@
-<section class="feature-shell">
-  <header class="feature-header">
-    <h2>Async pipe implementation</h2>
-    <p class="feature-subtitle">
-      Streams data directly into the template by leveraging the async pipe with OnPush change
-      detection.
-    </p>
-  </header>
-
+<section class="board-shell" aria-live="polite">
   <ng-container *ngIf="vm$ | async as vm">
-    <div *ngIf="vm.loading" class="state state--loading">Loading data…</div>
+    <div *ngIf="vm.loading" class="board-state board-state--loading">Loading data…</div>
 
-    <div *ngIf="!vm.loading && vm.error" class="state state--error">
+    <div *ngIf="!vm.loading && vm.error" class="board-state board-state--error">
       {{ vm.error }}
     </div>
 
     <ng-container *ngIf="!vm.loading && !vm.error">
-      <app-things-summary
-        [totalThings]="vm.totalThings"
-        [areaCount]="vm.areas.length"
-      ></app-things-summary>
-
-      <app-things-table [things]="vm.things" [areas]="vm.areas"></app-things-table>
+      <app-zones-board [areas]="vm.areas" [things]="vm.things" emptyMessage="No areas available yet."></app-zones-board>
     </ng-container>
   </ng-container>
 </section>

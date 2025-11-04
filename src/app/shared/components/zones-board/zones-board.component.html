@@ -1,0 +1,33 @@
+<ng-container *ngIf="zones.length; else empty">
+  <section *ngFor="let zone of zones; trackBy: trackByAreaId" class="zone">
+    <h3 class="zone__title">{{ zone.name }}</h3>
+
+    <ng-container *ngIf="zone.rows.length; else zoneEmpty">
+      <div class="zone__rows">
+        <div *ngFor="let row of zone.rows; trackBy: trackByRowIndex" class="zone-row">
+          <ng-container *ngFor="let tile of row; trackBy: trackByTile">
+            <article
+              class="zone-card"
+              [ngClass]="statusClass(tile)"
+              [attr.title]="tileTitle(tile.thing)"
+              role="group"
+              aria-label="SKU {{ tile.thing.sku }}, status {{ tile.thing.status }}"
+            >
+              <span class="zone-card__sku">{{ tile.thing.sku }}</span>
+              <span class="zone-card__default">{{ tile.thing.defaultSku }}</span>
+            </article>
+            <div *ngIf="tile.hasRightConnector" class="zone-connector" aria-hidden="true"></div>
+          </ng-container>
+        </div>
+      </div>
+    </ng-container>
+  </section>
+</ng-container>
+
+<ng-template #zoneEmpty>
+  <p class="zone__empty">No tiles in this area.</p>
+</ng-template>
+
+<ng-template #empty>
+  <p class="board-empty">{{ emptyMessage }}</p>
+</ng-template>

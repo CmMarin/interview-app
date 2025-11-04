@@ -1,33 +1,22 @@
-.feature-shell {
+.board-shell {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
 
-.feature-header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.feature-subtitle {
-  margin: 0;
-  color: #52606d;
-}
-
-.state {
-  padding: 0.85rem 1rem;
-  border-radius: 0.5rem;
-  background-color: #f1f5f9;
-  color: #364152;
+.board-state {
+  padding: 0.9rem 1.1rem;
+  border-radius: 0.75rem;
+  border: 1px solid #2c3857;
+  background: #121a2d;
+  color: #cbd5f5;
 
   &--loading {
-    background-color: #e0f2fe;
-    color: #0b7285;
+    color: #f5f3ff;
   }
 
   &--error {
-    background-color: #ffe3e3;
-    color: #c92a2a;
+    color: #fecaca;
+    border-color: #dc2626;
   }
 }

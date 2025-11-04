@@ -4,7 +4,6 @@ import {
   DestroyRef,
   OnInit,
   PLATFORM_ID,
-  computed,
   inject,
   signal,
 } from '@angular/core';
@@ -33,8 +32,6 @@ export class SubscribeComponent implements OnInit {
   protected readonly error = signal<string | null>(null);
   protected readonly things = signal<Thing[]>([]);
   protected readonly areas = signal<Area[]>([]);
-
-  protected readonly totalThings = computed(() => this.things().length);
 
   ngOnInit(): void {
     if (!this.isBrowser) {

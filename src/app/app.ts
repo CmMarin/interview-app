@@ -7,7 +7,6 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   template: `
     <header class="app-header">
       <div class="app-header__inner">
-        <h1 class="app-title">Things Dashboard Interview</h1>
         <nav class="app-nav" aria-label="Feature navigation">
           <a
             routerLink="/subscribe"
