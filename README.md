@@ -103,6 +103,8 @@ npm run format:check
 ### Git deliverables
 Commit history is available on the repository page.
 
+https://github.com/CmMarin/interview-app/commits/master/
+
 ## 🚀 Run the project locally
 
 ```powershell
