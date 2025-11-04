@@ -9,10 +9,14 @@ interface ZoneCluster {
   children: Thing[];
 }
 
+type TileStatus = 'none' | 'active' | 'open' | 'closed';
+type TileVisualState = TileStatus | 'child';
+
 interface TileView {
   thing: Thing;
   hasRightConnector: boolean;
   isChild: boolean;
+  displayState: TileVisualState;
 }
 
 interface ZoneView {
@@ -38,6 +42,13 @@ export class ZonesBoardComponent {
     numeric: true,
     sensitivity: 'base',
   });
+
+  private static readonly statusPriority: Record<TileStatus, number> = {
+    none: 0,
+    open: 1,
+    closed: 2,
+    active: 3,
+  };
 
   private _areas: Area[] = [];
   private _things: Thing[] = [];
@@ -92,21 +103,16 @@ export class ZonesBoardComponent {
   }
 
   protected statusClass(tile: TileView): string {
-    if (tile.isChild) {
-      return 'zone-card--child';
+    switch (tile.displayState) {
+      case 'child':
+        return 'zone-card--child';
+      case 'closed':
+        return 'zone-card--closed';
+      case 'active':
+        return 'zone-card--active';
+      default:
+        return '';
     }
-
-    const { thing } = tile;
-
-    if (thing.countActive > 0) {
-      return 'zone-card--active';
-    }
-
-    if (thing.status === 'closed') {
-      return 'zone-card--closed';
-    }
-
-    return '';
   }
 
   protected tileTitle(thing: Thing): string {
@@ -219,7 +225,14 @@ export class ZonesBoardComponent {
       assigned.add(thing.id);
     }
 
-    return clusters;
+    return clusters.sort((a, b) => {
+      const typeOrder = Number(a.children.length === 0) - Number(b.children.length === 0);
+      if (typeOrder !== 0) {
+        return typeOrder;
+      }
+
+      return this.collator.compare(a.parent.sku, b.parent.sku);
+    });
   }
 
   private buildRows(clusters: ZoneCluster[]): TileView[][] {
@@ -250,11 +263,15 @@ export class ZonesBoardComponent {
         pushRow();
       }
 
+      const memberStatuses = members.map((thing) => this.getThingStatus(thing));
+      const worstStatus = this.pickWorstStatus(memberStatuses);
+
       members.forEach((thing, index) => {
         const tile: TileView = {
           thing,
           hasRightConnector: index < members.length - 1,
           isChild: index > 0,
+          displayState: index === 0 ? worstStatus : 'child',
         };
 
         currentRow.push(tile);
@@ -268,5 +285,31 @@ export class ZonesBoardComponent {
     pushRow();
 
     return rows;
+  }
+
+  private getThingStatus(thing: Thing): TileStatus {
+    if (thing.countActive > 0) {
+      return 'active';
+    }
+
+    if (thing.status === 'closed') {
+      return 'closed';
+    }
+
+    if (thing.status === 'open') {
+      return 'open';
+    }
+
+    return 'none';
+  }
+
+  private pickWorstStatus(statuses: TileStatus[]): TileStatus {
+    if (!statuses.length) {
+      return 'none';
+    }
+
+    return statuses.reduce((worst, current) =>
+      ZonesBoardComponent.statusPriority[current] > ZonesBoardComponent.statusPriority[worst] ? current : worst,
+    statuses[0]);
   }
 }
