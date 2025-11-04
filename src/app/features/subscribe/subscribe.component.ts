@@ -3,10 +3,12 @@ import {
   Component,
   DestroyRef,
   OnInit,
+  PLATFORM_ID,
   computed,
   inject,
   signal
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { forkJoin } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
@@ -24,6 +26,8 @@ import { Area } from '../../core/models/area.model';
 export class SubscribeComponent implements OnInit {
   private readonly exampleService = inject(ExampleService);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly platformId = inject(PLATFORM_ID);
+  private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   protected readonly loading = signal<boolean>(true);
   protected readonly error = signal<string | null>(null);
@@ -40,7 +44,11 @@ export class SubscribeComponent implements OnInit {
   protected readonly trackByThingId = (_: number, thing: Thing): number => thing.id;
 
   ngOnInit(): void {
-    this.fetchData();
+    if (!this.isBrowser) {
+      return;
+    }
+
+    queueMicrotask(() => this.fetchData());
   }
 
   private fetchData(): void {
