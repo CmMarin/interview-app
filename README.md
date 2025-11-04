@@ -1,59 +1,137 @@
-# InterviewApp
+# Interview App
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.8.
+Single-page Angular 20 application that visualises "things" grouped by areas. The project was built to satisfy a technical exercise that required dual implementations (subscribe vs. async pipe), clean component boundaries, and a full linting toolchain.
 
-## Development server
+## ✅ Requirement coverage
 
-To start a local development server, run:
+### REST-backed data service
+The `ExampleService` loads the two JSON endpoints via HTTP `GET`, exposing exactly the requested API.
 
-```bash
-ng serve
+```typescript
+// src/app/core/services/example.service.ts
+@Injectable({ providedIn: 'root' })
+export class ExampleService {
+	private readonly http = inject(HttpClient);
+	private readonly apiUrl = 'http://localhost:3000';
+
+	getThings(): Observable<Thing[]> {
+		return this.http.get<Thing[]>(`${this.apiUrl}/things`);
+	}
+
+	getAreas(): Observable<Area[]> {
+		return this.http.get<Area[]>(`${this.apiUrl}/areas`);
+	}
+}
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+### Componentised architecture with OnPush change detection
+Each UI piece is encapsulated: the root shell, data-loading features, and the shared `ZonesBoardComponent` renderer. All components opt into `ChangeDetectionStrategy.OnPush`, e.g.
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```typescript
+// src/app/features/subscribe/subscribe.component.ts
+@Component({
+	selector: 'app-subscribe-shell',
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	templateUrl: './subscribe.component.html',
+	styleUrls: ['./subscribe.component.scss'],
+})
+export class SubscribeComponent implements OnInit { /* … */ }
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
+```typescript
+// src/app/shared/components/zones-board/zones-board.component.ts
+@Component({
+	selector: 'app-zones-board',
+	standalone: true,
+	changeDetection: ChangeDetectionStrategy.OnPush,
+	/* … */
+})
+export class ZonesBoardComponent { /* … */ }
 ```
 
-## Building
+### Dual feature modules showcasing subscribe vs. async
+Two lazy-loaded modules demonstrate the different data-consumption styles.
 
-To build the project run:
+```typescript
+// src/app/features/subscribe/subscribe.module.ts
+const routes: Routes = [{ path: '', component: SubscribeComponent }];
 
-```bash
-ng build
+@NgModule({
+	declarations: [SubscribeComponent],
+	imports: [CommonModule, RouterModule.forChild(routes), ZonesBoardComponent],
+})
+export class SubscribeModule {}
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
-
-```bash
-ng test
+```typescript
+// src/app/features/async/async.component.ts
+protected readonly vm$: Observable<AsyncViewModel> = this.reload$.pipe(
+	startWith(void 0),
+	switchMap(() => this.isBrowser
+		? forkJoin({ things: this.exampleService.getThings(), areas: this.exampleService.getAreas() })
+				.pipe(map(/* … */))
+		: of(this.initialState)),
+);
 ```
 
-## Running end-to-end tests
+`SubscribeComponent` performs an explicit `forkJoin(...).subscribe(...)`, while `AsyncComponent` exposes an observable view-model consumed via the `async` pipe. Navigation between the two lives in the root `App` component’s template.
 
-For end-to-end (e2e) testing, run:
+### Linting, formatting, and style checks
+All tooling is configured and available through npm scripts:
 
-```bash
-ng e2e
+```jsonc
+// package.json
+"scripts": {
+	"lint": "ng lint",
+	"lint:styles": "stylelint \"src/**/*.{scss,css}\"",
+	"format": "prettier --write \"src/**/*.{ts,js,cts,mts,tsx,js,jsx,html,css,scss,json,md}\""
+}
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+- **ESLint:** see `eslint.config.js` for Angular + TypeScript rules (processor handles inline templates).
+- **Prettier:** project-wide formatting rules embedded in `package.json`.
+- **Stylelint:** SCSS rules configured in `stylelint.config.cjs`.
 
-## Additional Resources
+Run them individually:
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```powershell
+npm run lint
+npm run lint:styles
+npm run format:check
+```
+
+### Git deliverables
+Commit history is available on the repository page.
+
+## 🚀 Run the project locally
+
+```powershell
+# install dependencies
+npm install
+
+# start the mock REST API (serves /things and /areas)
+npm --prefix Q:\Task\interview-app run mock:server
+
+# in a separate terminal, launch the Angular dev server
+npm start
+```
+
+Visit <http://localhost:4200> and use the header navigation to switch between the Subscribe and Async implementations.
+
+## 🔍 Verifying the implementation
+
+Use these scripts to check code quality before sharing changes:
+
+- `npm run lint` – Angular + TypeScript linting
+- `npm run lint:styles` – SCSS linting via stylelint
+- `npm run format:check` – Prettier formatting check
+
+## 📦 Production build
+
+```powershell
+npm run build
+```
+
+The optimized bundle is produced in `dist/interview-app/`. Combine with `npm run serve:ssr:interview-app` if you want to host the server-rendered build locally.
+
+---

@@ -18,6 +18,7 @@
   margin: 0;
   font-size: 1.1rem;
   font-weight: 400;
+  margin-left: 1rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #f8fafc;
@@ -46,7 +47,7 @@
   justify-content: center;
   align-items: center;
   padding: 0.85rem 1.1rem 0.8rem 1.55rem;
-  border-radius: 0.75rem;
+  border-radius: 0.4rem;
   background: #2B4E87;
   margin-right: var(--tile-gap);
   color: #f8fafc;
@@ -60,11 +61,11 @@
 .zone-card::before {
   content: '';
   position: absolute;
-  height: 4rem ;
+  height: 4.2rem;
   left: 0rem;
-  top: 1.15rem;
+  top: 1rem;
   bottom: 0.5rem;
-  width: 0.35rem;
+  width: 0.4rem;
   border-radius: 0 999px 999px 0;
   background: #F4E700;
 }
@@ -93,7 +94,8 @@
   position: absolute;
   top: 0.55rem;
   right: 0.75rem;
-  font-size: 0.68rem;
+  font-size: 1.2rem;
+  font-weight: 450;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #cbd5f5;
