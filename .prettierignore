@@ -1,0 +1,6 @@
+dist
+node_modules
+coverage
+tmp
+package-lock.json
+src/app/app.html

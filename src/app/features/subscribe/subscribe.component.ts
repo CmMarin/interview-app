@@ -6,7 +6,7 @@ import {
   PLATFORM_ID,
   computed,
   inject,
-  signal
+  signal,
 } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { forkJoin } from 'rxjs';
@@ -21,7 +21,7 @@ import { Area } from '../../core/models/area.model';
   standalone: false,
   templateUrl: './subscribe.component.html',
   styleUrls: ['./subscribe.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class SubscribeComponent implements OnInit {
   private readonly exampleService = inject(ExampleService);
@@ -35,13 +35,6 @@ export class SubscribeComponent implements OnInit {
   protected readonly areas = signal<Area[]>([]);
 
   protected readonly totalThings = computed(() => this.things().length);
-
-  protected readonly areaName = (areaId: number): string => {
-    const area = this.areas().find((entry) => entry.areaId === areaId);
-    return area?.name ?? 'Unknown area';
-  };
-
-  protected readonly trackByThingId = (_: number, thing: Thing): number => thing.id;
 
   ngOnInit(): void {
     if (!this.isBrowser) {
@@ -57,9 +50,9 @@ export class SubscribeComponent implements OnInit {
 
     forkJoin({
       things: this.exampleService.getThings(),
-      areas: this.exampleService.getAreas()
+      areas: this.exampleService.getAreas(),
     })
-  .pipe(takeUntilDestroyed(this.destroyRef))
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: ({ things, areas }) => {
           this.things.set(things);
@@ -73,7 +66,7 @@ export class SubscribeComponent implements OnInit {
         },
         complete: () => {
           this.loading.set(false);
-        }
+        },
       });
   }
 }

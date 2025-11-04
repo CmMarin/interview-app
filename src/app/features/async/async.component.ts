@@ -7,20 +7,20 @@ import { ExampleService } from '../../core/services/example.service';
 import { Thing } from '../../core/models/thing.model';
 import { Area } from '../../core/models/area.model';
 
-type AsyncViewModel = {
+interface AsyncViewModel {
   loading: boolean;
   error: string | null;
   things: Thing[];
   areas: Area[];
   totalThings: number;
-};
+}
 
 @Component({
   selector: 'app-async-shell',
   standalone: false,
   templateUrl: './async.component.html',
   styleUrls: ['./async.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AsyncComponent {
   private readonly exampleService = inject(ExampleService);
@@ -33,7 +33,7 @@ export class AsyncComponent {
     error: null,
     things: [] as Thing[],
     areas: [] as Area[],
-    totalThings: 0
+    totalThings: 0,
   };
 
   protected readonly vm$: Observable<AsyncViewModel> = this.reload$.pipe(
@@ -43,15 +43,15 @@ export class AsyncComponent {
         ? defer(() =>
             forkJoin({
               things: this.exampleService.getThings(),
-              areas: this.exampleService.getAreas()
-            })
+              areas: this.exampleService.getAreas(),
+            }),
           ).pipe(
             map(({ things, areas }) => ({
               loading: false,
               error: null,
               things,
               areas,
-              totalThings: things.length
+              totalThings: things.length,
             })),
             catchError(() =>
               of({
@@ -59,13 +59,13 @@ export class AsyncComponent {
                 error: 'Unable to load things and areas. Please retry later.',
                 things: [] as Thing[],
                 areas: [] as Area[],
-                totalThings: 0
-              })
-            )
+                totalThings: 0,
+              }),
+            ),
           )
-        : of(this.initialState)
+        : of(this.initialState),
     ),
-    shareReplay({ bufferSize: 1, refCount: true })
+    shareReplay({ bufferSize: 1, refCount: true }),
   );
 
   constructor() {
@@ -73,11 +73,4 @@ export class AsyncComponent {
       queueMicrotask(() => this.reload$.next());
     }
   }
-
-  protected readonly trackByThingId = (_: number, thing: Thing): number => thing.id;
-
-  protected readonly areaName = (areaId: number, areas: Area[]): string => {
-    const area = areas.find((entry) => entry.areaId === areaId);
-    return area?.name ?? 'Unknown area';
-  };
 }

@@ -8,7 +8,11 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "serve:ssr:interview-app": "node dist/interview-app/server/server.mjs",
-    "mock:server": "node mock-server/server.cjs"
+    "mock:server": "node mock-server/server.cjs",
+    "lint": "ng lint",
+    "lint:styles": "stylelint \"src/**/*.{scss,css}\"",
+    "format": "prettier --write \"src/**/*.{ts,js,cts,mts,tsx,js,jsx,html,css,scss,json,md}\"",
+    "format:check": "prettier --check \"src/**/*.{ts,js,cts,mts,tsx,js,jsx,html,css,scss,json,md}\""
   },
   "prettier": {
     "printWidth": 100,
@@ -43,12 +47,20 @@
     "@types/express": "^5.0.1",
     "@types/jasmine": "~5.1.0",
     "@types/node": "^20.17.19",
+    "angular-eslint": "20.5.1",
+    "eslint": "^9.38.0",
+    "eslint-config-prettier": "^10.1.8",
     "jasmine-core": "~5.9.0",
     "karma": "~6.4.0",
     "karma-chrome-launcher": "~3.2.0",
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
-    "typescript": "~5.9.2"
+    "prettier": "^3.6.2",
+    "stylelint": "^16.25.0",
+    "stylelint-config-prettier-scss": "^1.0.0",
+    "stylelint-config-standard-scss": "^16.0.0",
+    "typescript": "~5.9.2",
+    "typescript-eslint": "8.46.2"
   }
 }

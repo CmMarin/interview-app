@@ -16,9 +16,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
           >
             Subscribe approach
           </a>
-          <a routerLink="/async" routerLinkActive="active">
-            Async pipe approach
-          </a>
+          <a routerLink="/async" routerLinkActive="active"> Async pipe approach </a>
         </nav>
       </div>
     </header>
@@ -27,7 +25,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
       <router-outlet />
     </main>
   `,
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {
   protected readonly title = signal('interview-app');
